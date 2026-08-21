@@ -1,0 +1,136 @@
+/* ScamShield Custom Styles & Theme Overrides */
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --scam-bg-dark: #0b0f19;
+  --scam-surface: #111827;
+  --scam-surface-card: #162032;
+  --scam-surface-border: #1f293d;
+  --scam-cyan: #06b6d4;
+  --scam-cyan-hover: #0891b2;
+  --scam-primary: #3b82f6;
+  --scam-danger: #ef4444;
+  --scam-warning: #f59e0b;
+  --scam-success: #10b981;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--scam-bg-dark);
+  color: #e2e8f0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Card & Container styling */
+.shield-card {
+  background-color: var(--scam-surface-card);
+  border: 1px solid var(--scam-surface-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+}
+
+.shield-card-interactive {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shield-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 8px 24px -4px rgba(6, 182, 212, 0.15);
+}
+
+/* Navigation */
+.shield-navbar {
+  background-color: rgba(17, 24, 39, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--scam-surface-border);
+}
+
+/* Monospace text */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Badges */
+.badge-evidence {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-anomaly-high {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-anomaly-warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* File Upload Zone */
+.upload-dropzone {
+  border: 2px dashed var(--scam-surface-border);
+  border-radius: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: rgba(17, 24, 39, 0.5);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--scam-cyan);
+  background-color: rgba(6, 182, 212, 0.05);
+}
+
+/* Timeline Components */
+.timeline-stem {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline-stem::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: -1rem;
+  width: 2px;
+  background-color: var(--scam-surface-border);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--scam-cyan);
+  border: 3px solid var(--scam-surface);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scam-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scam-surface-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

@@ -1,0 +1,22 @@
+-- ==============================================================================
+-- ScamShield Database Seed Data & Instructions
+-- ==============================================================================
+-- Apply migrations first:
+--   supabase/migrations/20260819000000_initial_schema.sql
+--
+-- Note on Testing with Supabase Auth:
+-- 1. Create a test user via Supabase Auth (Dashboard or API sign-up).
+-- 2. The `on_auth_user_created` trigger will automatically generate the corresponding profile.
+-- 3. Case records can then be seeded or created through the frontend or API.
+-- ==============================================================================
+
+-- Example manual seed snippet (uncomment if inserting directly into local postgres with an existing auth.users uuid):
+-- INSERT INTO public.cases (id, user_id, title, description, status)
+-- VALUES (
+--     'a0000000-0000-0000-0000-000000000001',
+--     'YOUR_TEST_USER_UUID',
+--     'Crypto Investment WhatsApp Scam',
+--     'Victim was lured into a fraudulent Telegram and WhatsApp investment group promising high returns.',
+--     'active'
+-- )
+-- ON CONFLICT (id) DO NOTHING;
