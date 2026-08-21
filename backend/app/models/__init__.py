@@ -33,12 +33,13 @@ class Case(BaseModel):
 class Evidence(BaseModel):
     id: str
     case_id: str
-    file_name: str
-    file_type: str  # image, pdf, chat_export, email, text, document
-    file_size_bytes: int
-    storage_path: Optional[str] = None
-    uploaded_at: datetime = Field(default_factory=datetime.utcnow)
-    parsed_metadata: Dict[str, Any] = Field(default_factory=dict)
+    user_id: str
+    original_filename: str
+    storage_path: str
+    file_type: str
+    file_size: int
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
 class TimelineEvent(BaseModel):

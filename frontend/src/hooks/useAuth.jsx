@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '../services/supabase';
-import api from '../services/api';
+import { authService } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -13,38 +13,32 @@ export function AuthProvider({ children }) {
     let mounted = true;
 
     async function initAuth() {
-      if (isSupabaseConfigured) {
+      const savedToken = localStorage.getItem('scamshield_token');
+      const savedUser = localStorage.getItem('scamshield_user');
+
+      if (savedToken) {
         try {
-          const { data: { session: initialSession }, error } = await supabase.auth.getSession();
-          if (error) {
-            console.error('Error retrieving session:', error);
+          if (savedUser) {
+            setUser(JSON.parse(savedUser));
           }
-          if (mounted && initialSession) {
-            setSession(initialSession);
-            setUser({
-              id: initialSession.user.id,
-              email: initialSession.user.email,
-              full_name: initialSession.user.user_metadata?.full_name || '',
-            });
-            localStorage.setItem('scamshield_token', initialSession.access_token);
+          setSession({ access_token: savedToken });
+          // Validate token with backend /api/auth/me
+          const me = await authService.getCurrentUser();
+          if (mounted && me) {
+            setUser(me);
+            localStorage.setItem('scamshield_user', JSON.stringify(me));
           }
         } catch (err) {
-          console.error('Auth initialization error:', err);
-        }
-      } else {
-        // Local storage fallback for offline/preview environments
-        const savedToken = localStorage.getItem('scamshield_token');
-        const savedUser = localStorage.getItem('scamshield_user');
-        if (savedToken && savedUser) {
-          try {
-            setUser(JSON.parse(savedUser));
-            setSession({ access_token: savedToken });
-          } catch (e) {
+          console.warn('Session expired or invalid:', err);
+          if (mounted) {
+            setUser(null);
+            setSession(null);
             localStorage.removeItem('scamshield_token');
             localStorage.removeItem('scamshield_user');
           }
         }
       }
+
       if (mounted) setLoading(false);
     }
 
@@ -52,23 +46,19 @@ export function AuthProvider({ children }) {
 
     let authListener = null;
     if (isSupabaseConfigured) {
-      const { data } = supabase.auth.onAuthStateChange((_event, currentSession) => {
+      const { data } = supabase.auth.onAuthStateChange(async (_event, currentSession) => {
         if (!mounted) return;
         if (currentSession) {
           setSession(currentSession);
-          setUser({
+          localStorage.setItem('scamshield_token', currentSession.access_token);
+          const userData = {
             id: currentSession.user.id,
             email: currentSession.user.email,
             full_name: currentSession.user.user_metadata?.full_name || '',
-          });
-          localStorage.setItem('scamshield_token', currentSession.access_token);
-        } else {
-          setSession(null);
-          setUser(null);
-          localStorage.removeItem('scamshield_token');
-          localStorage.removeItem('scamshield_user');
+          };
+          setUser(userData);
+          localStorage.setItem('scamshield_user', JSON.stringify(userData));
         }
-        setLoading(false);
       });
       authListener = data?.subscription;
     }
@@ -80,80 +70,64 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) throw error;
-      if (data.session) {
-        setSession(data.session);
-        const userData = {
-          id: data.user.id,
-          email: data.user.email,
-          full_name: data.user.user_metadata?.full_name || '',
-        };
-        setUser(userData);
-        localStorage.setItem('scamshield_token', data.session.access_token);
+    // Flow: useAuth().login() -> authService.login() -> POST /api/auth/login
+    const data = await authService.login(email, password);
+    if (data && data.access_token) {
+      localStorage.setItem('scamshield_token', data.access_token);
+      if (data.user) {
+        localStorage.setItem('scamshield_user', JSON.stringify(data.user));
+        setUser(data.user);
       }
-      return data;
-    } else {
-      // Direct backend API login fallback
-      const resp = await api.post('/auth/login', { email, password });
-      const { access_token, user: userData } = resp.data;
-      localStorage.setItem('scamshield_token', access_token);
-      localStorage.setItem('scamshield_user', JSON.stringify(userData));
-      setUser(userData);
-      setSession({ access_token });
-      return resp.data;
+      setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
+      if (isSupabaseConfigured && data.refresh_token) {
+        try {
+          await supabase.auth.setSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+          });
+        } catch (e) {
+          console.warn('Supabase setSession error:', e);
+        }
+      }
     }
+    return data;
   };
 
   const signup = async (email, password, fullName) => {
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName,
-          },
-        },
-      });
-      if (error) throw error;
-      if (data.session) {
-        setSession(data.session);
-        const userData = {
-          id: data.user.id,
-          email: data.user.email,
-          full_name: fullName,
-        };
-        setUser(userData);
-        localStorage.setItem('scamshield_token', data.session.access_token);
+    // Flow: useAuth().signup() -> authService.signup() -> POST /api/auth/signup
+    const data = await authService.signup(email, password, fullName);
+    if (data && data.access_token && data.access_token !== 'signup_confirmation_pending') {
+      localStorage.setItem('scamshield_token', data.access_token);
+      if (data.user) {
+        localStorage.setItem('scamshield_user', JSON.stringify(data.user));
+        setUser(data.user);
       }
-      return data;
-    } else {
-      // Direct backend API signup fallback
-      const resp = await api.post('/auth/register', {
-        email,
-        password,
-        full_name: fullName,
-      });
-      const { access_token, user: userData } = resp.data;
-      localStorage.setItem('scamshield_token', access_token);
-      localStorage.setItem('scamshield_user', JSON.stringify(userData));
-      setUser(userData);
-      setSession({ access_token });
-      return resp.data;
+      setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
+      if (isSupabaseConfigured && data.refresh_token) {
+        try {
+          await supabase.auth.setSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+          });
+        } catch (e) {
+          console.warn('Supabase setSession error:', e);
+        }
+      }
     }
+    return data;
   };
 
   const logout = async () => {
+    try {
+      await authService.logout();
+    } catch (e) {
+      console.warn('Backend logout warning:', e);
+    }
     if (isSupabaseConfigured) {
       try {
         await supabase.auth.signOut();
       } catch (err) {
-        console.error('Logout error:', err);
+        console.warn('Supabase signOut warning:', err);
       }
     }
     setSession(null);

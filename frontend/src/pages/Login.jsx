@@ -13,6 +13,7 @@ export default function Login() {
   const location = useLocation();
 
   const redirectPath = location.state?.from?.pathname || '/dashboard';
+  const signupMessage = location.state?.signupMessage;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,6 +44,13 @@ export default function Login() {
             <h3 className="fw-bold text-white">Log in to ScamShield</h3>
             <p className="text-secondary small">Access your active fraud investigation cases</p>
           </div>
+
+          {signupMessage && (
+            <div className="alert alert-success border-0 bg-success bg-opacity-10 text-success py-2 px-3 small d-flex align-items-center gap-2 mb-3" role="alert">
+              <i className="bi bi-check-circle-fill flex-shrink-0"></i>
+              <div>{signupMessage}</div>
+            </div>
+          )}
 
           {error && (
             <div className="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger py-2 px-3 small d-flex align-items-center gap-2 mb-3" role="alert">

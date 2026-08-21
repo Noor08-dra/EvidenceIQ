@@ -100,21 +100,38 @@ export const caseService = {
 };
 
 export const evidenceService = {
+  list: async (caseId) => {
+    const params = caseId ? { case_id: caseId } : {};
+    const response = await api.get('/evidence', { params });
+    return response.data.items || [];
+  },
   listByCase: async (caseId) => {
     const response = await api.get(`/evidence/case/${caseId}`);
-    return response.data;
+    return response.data.items || [];
   },
-  upload: async (caseId, file) => {
+  upload: async (caseId, file, onProgress) => {
     const formData = new FormData();
     formData.append('case_id', caseId);
     formData.append('file', file);
     const response = await api.post('/evidence/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (event) => {
+        if (!onProgress) return;
+        if (!event.total) return;
+        const percentage = Math.round((event.loaded * 100) / event.total);
+        onProgress(Math.min(Math.max(percentage, 0), 100));
+      },
     });
     return response.data;
   },
   delete: async (evidenceId) => {
     const response = await api.delete(`/evidence/${evidenceId}`);
+    return response.data;
+  },
+  getSignedUrl: async (evidenceId, expiresIn = 300) => {
+    const response = await api.get(`/evidence/${evidenceId}/signed-url`, {
+      params: { expires_in: expiresIn },
+    });
     return response.data;
   },
 };

@@ -15,7 +15,7 @@ export default function Landing() {
           <span className="text-info">Structured, Police-Ready Reports</span>
         </h1>
         <p className="lead text-secondary mx-auto mb-5" style={{ maxWidth: '720px' }}>
-          ScamShield helps victims of phishing, crypto scams, and unauthorized transactions 
+          EvidenceIQ helps victims of phishing, crypto scams, and unauthorized transactions 
           organize screenshots, PDFs, emails, and chat exports into chronological timelines 
           and actionable investigation packages.
         </p>

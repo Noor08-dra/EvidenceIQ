@@ -1,9 +1,12 @@
+import logging
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 from fastapi import HTTPException, status
 from ..schemas.case import CaseCreateRequest, CaseUpdateRequest, CaseResponse
 from ..utils.supabase import get_supabase_client, get_supabase_admin_client
 from ..utils.config import settings
+
+logger = logging.getLogger("scamshield.cases")
 
 
 class CaseService:
@@ -44,9 +47,16 @@ class CaseService:
                 for row in rows
             ]
         except Exception as e:
+            logger.error(f"Error listing cases for user {user_id}: {e}", exc_info=True)
+            error_str = str(e)
+            if "PGRST205" in error_str or "Could not find the table" in error_str:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Database table 'public.cases' not found in Supabase. Please run the SQL migration (supabase/migrations/20260819000000_initial_schema.sql) in your Supabase SQL Editor."
+                )
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to retrieve cases: {str(e)}"
+                detail=f"Failed to retrieve cases: {error_str}"
             )
 
     async def get_case(self, case_id: str, user_id: str, access_token: Optional[str] = None) -> CaseResponse:
@@ -84,9 +94,16 @@ class CaseService:
         except HTTPException:
             raise
         except Exception as e:
+            logger.error(f"Error getting case {case_id} for user {user_id}: {e}", exc_info=True)
+            error_str = str(e)
+            if "PGRST205" in error_str or "Could not find the table" in error_str:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Database table 'public.cases' not found in Supabase. Please run the SQL migration in your Supabase SQL Editor."
+                )
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to fetch case: {str(e)}"
+                detail=f"Failed to fetch case: {error_str}"
             )
 
     async def create_case(
@@ -132,9 +149,16 @@ class CaseService:
         except HTTPException:
             raise
         except Exception as e:
+            logger.error(f"Error creating case for user {user_id}: {e}", exc_info=True)
+            error_str = str(e)
+            if "PGRST205" in error_str or "Could not find the table" in error_str:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Database table 'public.cases' not found in Supabase. Please run the SQL migration in your Supabase SQL Editor."
+                )
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to create case: {str(e)}"
+                detail=f"Failed to create case: {error_str}"
             )
 
     async def update_case(
@@ -189,6 +213,7 @@ class CaseService:
         except HTTPException:
             raise
         except Exception as e:
+            logger.error(f"Error updating case {case_id} for user {user_id}: {e}", exc_info=True)
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"Failed to update case: {str(e)}"
@@ -211,6 +236,7 @@ class CaseService:
         except HTTPException:
             raise
         except Exception as e:
+            logger.error(f"Error deleting case {case_id} for user {user_id}: {e}", exc_info=True)
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"Failed to delete case: {str(e)}"

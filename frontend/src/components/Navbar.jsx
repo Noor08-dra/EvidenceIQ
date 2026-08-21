@@ -16,7 +16,7 @@ export default function Navbar() {
       <div className="container">
         <Link className="navbar-brand d-flex align-items-center gap-2 fw-bold text-light" to="/">
           <i className="bi bi-shield-lock-fill text-info fs-4"></i>
-          <span>Scam<span className="text-info">Shield</span></span>
+          <span>Evidence<span className="text-info">IQ</span></span>
         </Link>
         <button
           className="navbar-toggler"

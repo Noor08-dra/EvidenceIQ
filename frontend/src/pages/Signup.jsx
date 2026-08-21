@@ -15,6 +15,8 @@ export default function Signup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     setError('');
 
     if (password !== confirmPassword) {
@@ -30,7 +32,21 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      await signup(email, password, fullName);
+      const response = await signup(email, password, fullName);
+      const requiresEmailConfirmation =
+        !response?.access_token || response.access_token === 'signup_confirmation_pending';
+
+      if (requiresEmailConfirmation) {
+        navigate('/login', {
+          replace: true,
+          state: {
+            signupMessage:
+              'Account created successfully. Please check your email and confirm your address before logging in.',
+          },
+        });
+        return;
+      }
+
       navigate('/dashboard', { replace: true });
     } catch (err) {
       console.error('Signup error:', err);

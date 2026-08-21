@@ -1,4 +1,4 @@
-from typing import Optional, List, Dict, Any
+from typing import List, Optional
 from datetime import datetime
 from pydantic import BaseModel
 
@@ -6,12 +6,13 @@ from pydantic import BaseModel
 class EvidenceResponse(BaseModel):
     id: str
     case_id: str
-    file_name: str
+    user_id: str
+    original_filename: str
+    storage_path: str
     file_type: str
-    file_size_bytes: int
-    storage_path: Optional[str] = None
-    uploaded_at: datetime
-    metadata: Dict[str, Any] = {}
+    file_size: int
+    created_at: datetime
+    updated_at: datetime
 
 
 class EvidenceUploadResponse(BaseModel):
@@ -20,6 +21,12 @@ class EvidenceUploadResponse(BaseModel):
 
 
 class EvidenceListResponse(BaseModel):
-    case_id: str
+    case_id: Optional[str] = None
     items: List[EvidenceResponse]
     total: int
+
+
+class EvidenceSignedUrlResponse(BaseModel):
+    evidence_id: str
+    signed_url: str
+    expires_in: int
