@@ -1,17 +1,30 @@
+# Core Framework & ASGI Server
 fastapi>=0.110.0
 uvicorn[standard]>=0.28.0
-pydantic[email]>=2.6.0
+python-multipart>=0.0.9
+
+# Data Modeling, Settings & Validation
+pydantic>=2.6.0
 pydantic-settings>=2.2.0
 python-dotenv>=1.0.0
-python-multipart>=0.0.9
 email-validator>=2.0.0
+
+# Database, Authentication & Cloud Storage
 supabase>=2.3.0
-httpx>=0.27.0
+
+# Document & Evidence File Processing
 PyMuPDF>=1.24.0
 python-docx>=1.1.0
 Pillow>=10.0.0
 pytesseract>=0.3.10
+
+# AI / LLM Integration
+google-genai>=2.19.0,<3.0.0
+
+# Case Report PDF Generation
+reportlab>=4.0.0
+
+# HTTP Client & Testing
+httpx>=0.27.0
 pytest>=8.0.0
 pytest-asyncio>=1.0.0
-google-genai>=2.19.0,<3.0.0
-reportlab>=4.0.0
