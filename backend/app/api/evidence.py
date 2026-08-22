@@ -120,17 +120,40 @@ async def analyze_evidence(
     current_user: AuthenticatedUser = Depends(get_current_user),
 ):
     """Analyze the latest persisted extraction for an owned evidence item."""
-    processing_result = await evidence_processing_service.get_processing_result(
-        evidence_id=evidence_id,
-        user_id=current_user.id,
-        access_token=current_user.access_token,
-    )
-    result = await gemini_ai_service.analyze(AIAnalysisInput.from_processing_result(processing_result))
-    return await ai_analysis_persistence_service.save(
-        result=result,
-        user_id=current_user.id,
-        access_token=current_user.access_token,
-    )
+    import logging
+    logger = logging.getLogger("scamshield.api.evidence")
+    
+    logger.info(f"analyze_evidence called: evidence_id={evidence_id} user_id={current_user.id}")
+    
+    try:
+        logger.info("Step 1: Getting processing result...")
+        processing_result = await evidence_processing_service.get_processing_result(
+            evidence_id=evidence_id,
+            user_id=current_user.id,
+            access_token=current_user.access_token,
+        )
+        logger.info(f"Processing result retrieved: extraction_status={processing_result.extraction_status}")
+        
+        logger.info("Step 2: Creating AIAnalysisInput...")
+        analysis_input = AIAnalysisInput.from_processing_result(processing_result)
+        logger.info(f"AIAnalysisInput created: evidence_id={analysis_input.evidence_id}")
+        
+        logger.info("Step 3: Calling Gemini AI service...")
+        result = await gemini_ai_service.analyze(analysis_input)
+        logger.info(f"Gemini analysis complete: risk_level={result.risk_level}")
+        
+        logger.info("Step 4: Persisting analysis result...")
+        saved_result = await ai_analysis_persistence_service.save(
+            result=result,
+            user_id=current_user.id,
+            access_token=current_user.access_token,
+        )
+        logger.info("Analysis result saved successfully")
+        
+        return saved_result
+    except Exception as e:
+        logger.error(f"analyze_evidence failed: {type(e).__name__}: {str(e)}", exc_info=True)
+        raise
 
 
 @router.get("/{evidence_id}/analysis", response_model=AIAnalysisResult)

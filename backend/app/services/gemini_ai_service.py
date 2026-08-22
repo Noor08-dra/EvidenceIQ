@@ -163,17 +163,21 @@ Extracted evidence text:
                 detail="Gemini returned an invalid analysis response.",
             ) from exc
         except Exception as exc:
+            # Log the full exception with traceback for debugging
             logger.error(
-                "Gemini analysis failed: evidence_id=%s exception_type=%s message=%s",
+                "Gemini analysis failed: evidence_id=%s exception_type=%s exception_module=%s message=%s",
                 evidence.evidence_id,
                 type(exc).__name__,
+                type(exc).__module__,
                 self._safe_error_message(exc),
+                exc_info=True,  # This will log the full traceback
             )
             error_text = str(exc).lower()
             if "429" in error_text or "rate limit" in error_text or "resource exhausted" in error_text:
                 detail = "Gemini rate limit reached. Please retry later."
                 code = status.HTTP_429_TOO_MANY_REQUESTS
             else:
-                detail = "Gemini analysis request failed."
+                # Include more context in the error message
+                detail = f"Gemini analysis request failed: {type(exc).__name__}"
                 code = status.HTTP_502_BAD_GATEWAY
             raise HTTPException(status_code=code, detail=detail) from exc

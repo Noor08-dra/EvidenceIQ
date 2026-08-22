@@ -97,6 +97,22 @@ export const caseService = {
     const response = await api.delete(`/cases/${id}`);
     return response.data;
   },
+  // Case Analysis Methods
+  analyzeCase: async (caseId) => {
+    const response = await api.post(`/cases/${caseId}/analyze`);
+    return response.data;
+  },
+  getAnalysis: async (caseId) => {
+    const response = await api.get(`/cases/${caseId}/analysis`);
+    return response.data;
+  },
+  // Case Report Generation
+  generateReport: async (caseId) => {
+    const response = await api.get(`/cases/${caseId}/report`, {
+      responseType: 'blob', // Important: receive PDF as binary blob
+    });
+    return response.data;
+  },
 };
 
 export const evidenceService = {
