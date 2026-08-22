@@ -4,8 +4,8 @@ from .api.router import api_router
 from .utils.config import settings
 
 app = FastAPI(
-    title="ScamShield API",
-    description="Backend API for ScamShield - AI-Powered Fraud Investigation & Evidence Organizing Platform",
+    title="EvidenceIQ API",
+    description="Backend API for EvidenceIQ - AI-Powered Fraud Investigation & Evidence Organizing Platform",
     version="0.1.0",
     docs_url="/docs",
     redoc_url="/redoc"
@@ -28,7 +28,7 @@ app.include_router(api_router)
 async def root():
     """Root endpoint providing service information."""
     return {
-        "service": "ScamShield API",
+        "service": "EvidenceIQ API",
         "version": "0.1.0",
         "docs": "/docs",
         "health": "/api/health"

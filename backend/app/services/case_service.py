@@ -6,7 +6,7 @@ from ..schemas.case import CaseCreateRequest, CaseUpdateRequest, CaseResponse
 from ..utils.supabase import get_supabase_client, get_supabase_admin_client
 from ..utils.config import settings
 
-logger = logging.getLogger("scamshield.cases")
+logger = logging.getLogger("evidenceiq.cases")
 
 
 class CaseService:

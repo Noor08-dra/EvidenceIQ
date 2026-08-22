@@ -121,7 +121,7 @@ async def analyze_evidence(
 ):
     """Analyze the latest persisted extraction for an owned evidence item."""
     import logging
-    logger = logging.getLogger("scamshield.api.evidence")
+    logger = logging.getLogger("evidenceiq.api.evidence")
     
     logger.info(f"analyze_evidence called: evidence_id={evidence_id} user_id={current_user.id}")
     

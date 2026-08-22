@@ -69,7 +69,7 @@ export default function Analysis() {
       const url = window.URL.createObjectURL(pdfBlob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `ScamShield_Case_Report_${id}.pdf`;
+      link.download = `EvidenceIQ_Case_Report_${id}.pdf`;
       
       // Trigger download
       document.body.appendChild(link);

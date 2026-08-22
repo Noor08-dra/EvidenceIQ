@@ -24,12 +24,12 @@ window.supabaseClient = supabase;
 // This is not a new auth mechanism; it simply mirrors the app's current session state.
 if (import.meta.env.DEV) {
   const syncDebugAuthState = () => {
-    const appToken = localStorage.getItem('scamshield_token');
-    const appUserRaw = localStorage.getItem('scamshield_user');
+    const appToken = localStorage.getItem('evidenceiq_token');
+    const appUserRaw = localStorage.getItem('evidenceiq_user');
     const appUser = appUserRaw ? JSON.parse(appUserRaw) : null;
 
-    window.SCAMSHIELD_ACCESS_TOKEN = appToken || null;
-    window.SCAMSHIELD_SESSION = appToken
+    window.EVIDENCEIQ_ACCESS_TOKEN = appToken || null;
+    window.EVIDENCEIQ_SESSION = appToken
       ? {
           access_token: appToken,
           user: appUser,
@@ -40,8 +40,8 @@ if (import.meta.env.DEV) {
     if (supabase?.auth) {
       supabase.auth.getSession().then(({ data }) => {
         if (data?.session?.access_token) {
-          window.SCAMSHIELD_ACCESS_TOKEN = data.session.access_token;
-          window.SCAMSHIELD_SESSION = data.session;
+          window.EVIDENCEIQ_ACCESS_TOKEN = data.session.access_token;
+          window.EVIDENCEIQ_SESSION = data.session;
         }
       }).catch(() => {
         // leave the app-local token as the source of truth when no Supabase session is active
@@ -53,17 +53,17 @@ if (import.meta.env.DEV) {
 
   window.addEventListener('storage', syncDebugAuthState);
   const { data: authListenerData } = supabase.auth.onAuthStateChange((_event, session) => {
-    window.SCAMSHIELD_ACCESS_TOKEN = session?.access_token || localStorage.getItem('scamshield_token') || null;
-    window.SCAMSHIELD_SESSION = session || null;
+    window.EVIDENCEIQ_ACCESS_TOKEN = session?.access_token || localStorage.getItem('evidenceiq_token') || null;
+    window.EVIDENCEIQ_SESSION = session || null;
   });
 
-  window.__SCAMSHIELD_DEBUG__ = {
+  window.__EVIDENCEIQ_DEBUG__ = {
     unsubscribe: () => {
       authListenerData?.subscription?.unsubscribe();
       window.removeEventListener('storage', syncDebugAuthState);
-      delete window.SCAMSHIELD_ACCESS_TOKEN;
-      delete window.SCAMSHIELD_SESSION;
-      delete window.__SCAMSHIELD_DEBUG__;
+      delete window.EVIDENCEIQ_ACCESS_TOKEN;
+      delete window.EVIDENCEIQ_SESSION;
+      delete window.__EVIDENCEIQ_DEBUG__;
     },
   };
 }

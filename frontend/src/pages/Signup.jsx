@@ -66,7 +66,7 @@ export default function Signup() {
             <div className="d-inline-flex p-3 rounded-circle bg-dark border border-info border-opacity-25 mb-3">
               <i className="bi bi-person-plus text-info fs-3"></i>
             </div>
-            <h3 className="fw-bold text-white">Create ScamShield Account</h3>
+            <h3 className="fw-bold text-white">Create EvidenceIQ Account</h3>
             <p className="text-secondary small">Secure your digital evidence and start investigations</p>
           </div>
 

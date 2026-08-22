@@ -58,7 +58,7 @@ export default function Report() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-2">
                 <i className="bi bi-shield-lock-fill text-info fs-3"></i>
-                <span className="fs-4 fw-bold text-white">SCAMSHIELD INCIDENT DOSSIER</span>
+                <span className="fs-4 fw-bold text-white">EVIDENCEIQ INCIDENT DOSSIER</span>
               </div>
               <p className="text-secondary small mb-0">
                 Official Law Enforcement & Financial Institution Evidence Package

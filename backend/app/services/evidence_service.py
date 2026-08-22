@@ -9,7 +9,7 @@ from ..services.case_service import CaseService
 from ..utils.config import settings
 from ..utils.supabase import get_supabase_admin_client, get_supabase_client
 
-logger = logging.getLogger("scamshield.evidence")
+logger = logging.getLogger("evidenceiq.evidence")
 
 
 class EvidenceService:

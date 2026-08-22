@@ -1,1 +1,1 @@
-"""Utility modules for ScamShield backend."""
+"""Utility modules for EvidenceIQ backend."""

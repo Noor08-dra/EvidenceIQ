@@ -41,7 +41,7 @@ export default function Login() {
             <div className="d-inline-flex p-3 rounded-circle bg-dark border border-info border-opacity-25 mb-3">
               <i className="bi bi-shield-lock text-info fs-3"></i>
             </div>
-            <h3 className="fw-bold text-white">Log in to ScamShield</h3>
+            <h3 className="fw-bold text-white">Log in to EvidenceIQ</h3>
             <p className="text-secondary small">Access your active fraud investigation cases</p>
           </div>
 

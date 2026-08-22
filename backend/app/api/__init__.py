@@ -1,1 +1,1 @@
-"""API routes package for ScamShield backend."""
+"""API routes package for EvidenceIQ backend."""

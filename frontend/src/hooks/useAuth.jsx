@@ -13,8 +13,8 @@ export function AuthProvider({ children }) {
     let mounted = true;
 
     async function initAuth() {
-      const savedToken = localStorage.getItem('scamshield_token');
-      const savedUser = localStorage.getItem('scamshield_user');
+      const savedToken = localStorage.getItem('evidenceiq_token');
+      const savedUser = localStorage.getItem('evidenceiq_user');
 
       if (savedToken) {
         try {
@@ -26,15 +26,15 @@ export function AuthProvider({ children }) {
           const me = await authService.getCurrentUser();
           if (mounted && me) {
             setUser(me);
-            localStorage.setItem('scamshield_user', JSON.stringify(me));
+            localStorage.setItem('evidenceiq_user', JSON.stringify(me));
           }
         } catch (err) {
           console.warn('Session expired or invalid:', err);
           if (mounted) {
             setUser(null);
             setSession(null);
-            localStorage.removeItem('scamshield_token');
-            localStorage.removeItem('scamshield_user');
+            localStorage.removeItem('evidenceiq_token');
+            localStorage.removeItem('evidenceiq_user');
           }
         }
       }
@@ -50,14 +50,14 @@ export function AuthProvider({ children }) {
         if (!mounted) return;
         if (currentSession) {
           setSession(currentSession);
-          localStorage.setItem('scamshield_token', currentSession.access_token);
+          localStorage.setItem('evidenceiq_token', currentSession.access_token);
           const userData = {
             id: currentSession.user.id,
             email: currentSession.user.email,
             full_name: currentSession.user.user_metadata?.full_name || '',
           };
           setUser(userData);
-          localStorage.setItem('scamshield_user', JSON.stringify(userData));
+          localStorage.setItem('evidenceiq_user', JSON.stringify(userData));
         }
       });
       authListener = data?.subscription;
@@ -73,9 +73,9 @@ export function AuthProvider({ children }) {
     // Flow: useAuth().login() -> authService.login() -> POST /api/auth/login
     const data = await authService.login(email, password);
     if (data && data.access_token) {
-      localStorage.setItem('scamshield_token', data.access_token);
+      localStorage.setItem('evidenceiq_token', data.access_token);
       if (data.user) {
-        localStorage.setItem('scamshield_user', JSON.stringify(data.user));
+        localStorage.setItem('evidenceiq_user', JSON.stringify(data.user));
         setUser(data.user);
       }
       setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
@@ -97,9 +97,9 @@ export function AuthProvider({ children }) {
     // Flow: useAuth().signup() -> authService.signup() -> POST /api/auth/signup
     const data = await authService.signup(email, password, fullName);
     if (data && data.access_token && data.access_token !== 'signup_confirmation_pending') {
-      localStorage.setItem('scamshield_token', data.access_token);
+      localStorage.setItem('evidenceiq_token', data.access_token);
       if (data.user) {
-        localStorage.setItem('scamshield_user', JSON.stringify(data.user));
+        localStorage.setItem('evidenceiq_user', JSON.stringify(data.user));
         setUser(data.user);
       }
       setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
@@ -132,8 +132,8 @@ export function AuthProvider({ children }) {
     }
     setSession(null);
     setUser(null);
-    localStorage.removeItem('scamshield_token');
-    localStorage.removeItem('scamshield_user');
+    localStorage.removeItem('evidenceiq_token');
+    localStorage.removeItem('evidenceiq_user');
   };
 
   return (

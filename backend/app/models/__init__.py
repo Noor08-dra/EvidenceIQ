@@ -1,5 +1,5 @@
 """
-Data models for ScamShield.
+Data models for EvidenceIQ.
 These represent the core entities of the domain model.
 Database ORM bindings (e.g. via Supabase PostgREST / SQLAlchemy) will be attached in future phases.
 """

@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="col-md-6">
             <div className="d-flex align-items-center gap-2 mb-1">
               <i className="bi bi-shield-check text-info"></i>
-              <span className="fw-semibold text-light">ScamShield Platform</span>
+              <span className="fw-semibold text-light">EvidenceIQ Platform</span>
             </div>
             <p className="small text-secondary mb-0">
               Empowering fraud victims with structured evidence management and AI-assisted investigation tools.

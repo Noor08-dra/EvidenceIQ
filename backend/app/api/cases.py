@@ -20,7 +20,7 @@ gemini_case_analysis_service = GeminiCaseAnalysisService()
 case_analysis_persistence_service = CaseAnalysisPersistenceService()
 case_report_service = CaseReportService()
 
-logger = logging.getLogger("scamshield.api.cases")
+logger = logging.getLogger("evidenceiq.api.cases")
 
 
 @router.get("", response_model=CaseListResponse)
@@ -314,7 +314,7 @@ async def generate_case_report(
     
     Returns:
     - PDF file as application/pdf
-    - Filename: ScamShield_Case_Report_{case_id}.pdf
+    - Filename: EvidenceIQ_Case_Report_{case_id}.pdf
     """
     logger.info(
         "generate_case_report called: case_id=%s user_id=%s",
@@ -335,7 +335,7 @@ async def generate_case_report(
             content=pdf_bytes,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": f"attachment; filename=ScamShield_Case_Report_{case_id}.pdf"
+                "Content-Disposition": f"attachment; filename=EvidenceIQ_Case_Report_{case_id}.pdf"
             },
         )
 

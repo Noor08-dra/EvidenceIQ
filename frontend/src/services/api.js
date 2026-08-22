@@ -11,14 +11,14 @@ const api = axios.create({
 // Request interceptor to automatically attach active Supabase Bearer token
 api.interceptors.request.use(
   async (config) => {
-    let token = localStorage.getItem('scamshield_token');
+    let token = localStorage.getItem('evidenceiq_token');
 
     if (isSupabaseConfigured) {
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (session?.access_token) {
           token = session.access_token;
-          localStorage.setItem('scamshield_token', token);
+          localStorage.setItem('evidenceiq_token', token);
         }
       } catch (err) {
         console.warn('Could not refresh session token:', err);
@@ -42,8 +42,8 @@ api.interceptors.response.use(
 
     if (status === 401) {
       // Clear token on 401 Unauthorized
-      localStorage.removeItem('scamshield_token');
-      localStorage.removeItem('scamshield_user');
+      localStorage.removeItem('evidenceiq_token');
+      localStorage.removeItem('evidenceiq_user');
     }
 
     // Standardize user-friendly error message

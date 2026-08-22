@@ -30,7 +30,7 @@ from ..services.evidence_service import EvidenceService
 from ..services.evidence_processing_service import EvidenceProcessingService
 from ..services.case_analysis_persistence_service import CaseAnalysisPersistenceService
 
-logger = logging.getLogger("scamshield.reports")
+logger = logging.getLogger("evidenceiq.reports")
 
 
 class CaseReportService:
@@ -60,7 +60,7 @@ class CaseReportService:
         canvas.saveState()
         
         # Footer
-        footer_text = f"ScamShield — Case Investigation Report | Page {doc.page}"
+        footer_text = f"EvidenceIQ — Case Investigation Report | Page {doc.page}"
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.grey)
         canvas.drawString(inch, 0.5 * inch, footer_text)
@@ -190,7 +190,7 @@ class CaseReportService:
 
         # Title Page
         story.append(Spacer(1, 1.5 * inch))
-        story.append(Paragraph("SCAMSHIELD", title_style))
+        story.append(Paragraph("EVIDENCEIQ", title_style))
         story.append(Paragraph("CASE INVESTIGATION REPORT", title_style))
         story.append(Spacer(1, 0.5 * inch))
         
